@@ -11,8 +11,9 @@ import lombok.AllArgsConstructor;
 @AllArgsConstructor
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
-        include = JsonTypeInfo.As.PROPERTY,
-        property = "tipo"
+        include = JsonTypeInfo.As.EXISTING_PROPERTY,
+        property = "tipoExpedicionario",
+        visible = true
 )
 @JsonSubTypes({
         @JsonSubTypes.Type(value = Alpinista.class, name = "ALPINISTA"),

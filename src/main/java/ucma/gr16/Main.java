@@ -3,7 +3,11 @@ package ucma.gr16;
 
 import ucma.gr16.domain.model.Expedicionario;
 import ucma.gr16.domain.repository.ExpedicionRepository;
+import ucma.gr16.domain.repository.ExpedicionarioRepository;
+import ucma.gr16.domain.repository.MontaniaRepository;
 import ucma.gr16.infrastructure.repository.ExpedicionRepositoryJson;
+import ucma.gr16.infrastructure.repository.ExpedicionarioRepositoryJson;
+import ucma.gr16.infrastructure.repository.MontaniaRepositoryJson;
 
 import java.util.List;
 import java.util.Scanner;
@@ -15,8 +19,8 @@ public class Main {
     public static void main(String[] args) {
 
         // Repositorios JSON
-        //MontaniaRepository montaniaRepo = new MontaniaRepositoryJson();
-        //ExpedicionarioRepository expedicionarioRepo = new ExpedicionarioRepositoryJson();
+        MontaniaRepository montaniaRepo = new MontaniaRepositoryJson();
+        ExpedicionarioRepository expedicionarioRepo = new ExpedicionarioRepositoryJson();
         ExpedicionRepository expedicionRepo = new ExpedicionRepositoryJson();
 
         boolean salir = false;
@@ -26,7 +30,7 @@ public class Main {
             int opcion = leerEntero("Selecciona una opción: ");
 
             switch (opcion) {
-                //case 1 -> listarMontanias(montaniaRepo);
+                case 1 -> listarMontanias(montaniaRepo);
                 case 2 -> listarExpediciones(expedicionRepo);
                 case 3 -> consultarAlpinistasCima(expedicionRepo);
                 case 4 -> consultarParticipantesExpedicion(expedicionRepo);
@@ -35,7 +39,7 @@ public class Main {
             }
         }
 
-        System.out.println("Hasta pronto, Diego.");
+        System.out.println("Hasta pronto, aventurero.");
     }
 
     private static void mostrarMenu() {
@@ -61,12 +65,12 @@ public class Main {
     // OPCIÓN 1: Listar montañas
     // ============================
 
-/*    private static void listarMontanias(MontaniaRepository repo) {
+    private static void listarMontanias(MontaniaRepository repo) {
         System.out.println("\n--- Montañas disponibles ---");
         repo.findAll().forEach(m ->
                 System.out.println("- " + m.getNombre() + " (" + m.getAltitud() + " m)")
         );
-    }*/
+    }
 
     // ============================
     // OPCIÓN 2: Listar expediciones
