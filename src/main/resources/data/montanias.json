@@ -1,0 +1,12 @@
+[
+  {
+    "nombre": "Aneto",
+    "altitud": 3404,
+    "descripcion": "La montaña más alta de los Pirineos."
+  },
+  {
+    "nombre": "Monte Perdido",
+    "altitud": 3355,
+    "descripcion": "Tercera cima más alta de los Pirineos."
+  }
+]

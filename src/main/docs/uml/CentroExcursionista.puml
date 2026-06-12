@@ -1,0 +1,103 @@
+@startuml
+
+' ============================
+'        CLASES PRINCIPALES
+' ============================
+
+class CentroExcursionista {
+    - nombre : String
+    - montanias : List<Montania>
+    - expediciones : List<Expedicion>
+    - expedicionarios : List<Expedicionario>
+
+    + addMontania(montania : Montania) : void
+    + addExpedicion(expedicion : Expedicion) : void
+    + addExpedicionario(expedicionario : Expedicionario) : void
+}
+
+class Expedicion {
+    - idExpedicion : String
+    - montania : Montania
+    - expedicionarios : List<Expedicionario>
+    - sanitarioResponsable : Sanitario
+
+    + addParticipante(expedicionario : Expedicionario) : void
+    + getExpedicionariosCima() : List<Expedicionario>
+    + getSanitarioResponsable() : Sanitario
+}
+
+class Montania {
+    - nombre : String
+    - altitud : int
+    - descripcion : String
+
+    + getNombre() : String
+    + getAltitud() : int
+    + getDescripcion() : String
+}
+
+class Expedicionario {
+    - dni : Dni
+    - nombre : String
+    - apellido1 : String
+    - apellido2 : String
+    - tipoExpedicionario : TipoExpedicionario
+    - experiencia : Experiencia
+
+    + getNombre() : String
+    + getApellidos() : String
+    + getExperiencia() : Experiencia
+    + getDni() : Dni
+}
+
+class Alpinista {
+    - federado : boolean
+}
+
+class Sanitario {
+    - colegiado : boolean
+}
+
+class Dni {
+    - num : String
+
+    + getNum() : String
+}
+
+enum Experiencia {
+    PRINCIPIANTE
+    INTERMEDIO
+    AVANZADO
+}
+
+enum TipoExpedicionario {
+    MEDICO
+    ALPINISTA
+}
+
+' ============================
+'        HERENCIA
+' ============================
+
+Expedicionario <|-- Alpinista
+Expedicionario <|-- Sanitario
+
+' ============================
+'        RELACIONES
+' ============================
+
+CentroExcursionista "1" --> "0..*" Montania
+CentroExcursionista "1" --> "0..*" Expedicion
+CentroExcursionista "1" --> "0..*" Expedicionario
+
+Montania "1" <-- "0..*" Expedicion
+Expedicion "1" --> "1" Sanitario : sanitarioResponsable
+
+' *** RELACIÓN CORREGIDA ***
+Expedicion "1" --> "0..*" Expedicionario : participantes
+
+Expedicionario "1" --> "1" Dni
+Expedicionario --> Experiencia
+Expedicionario --> TipoExpedicionario
+
+@enduml

@@ -1,0 +1,20 @@
+[
+  {
+    "tipoExpedicionario": "ALPINISTA",
+    "dni": { "num": "12345678A" },
+    "nombre": "Carlos",
+    "apellido1": "García",
+    "apellido2": "López",
+    "experiencia": "INTERMEDIO",
+    "federado": true
+  },
+  {
+    "tipoExpedicionario": "MEDICO",
+    "dni": { "num": "87654321B" },
+    "nombre": "Laura",
+    "apellido1": "Martínez",
+    "apellido2": "Santos",
+    "experiencia": "AVANZADO",
+    "colegiado": true
+  }
+]
