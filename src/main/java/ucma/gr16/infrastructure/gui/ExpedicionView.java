@@ -37,6 +37,7 @@ public class ExpedicionView {
             System.out.println("3. Crear nueva expedición");
             System.out.println("4. Actualizar expedición");
             System.out.println("5. Eliminar expedición");
+            System.out.println("6. Mostrar expedicionarios que han coronado");
             System.out.println("0. Volver al menú principal");
 
             int opcion = leerEntero("Selecciona una opción: ");
@@ -47,6 +48,7 @@ public class ExpedicionView {
                 case 3 -> crearExpedicion();
                 case 4 -> actualizarExpedicion();
                 case 5 -> eliminarExpedicion();
+                case 6 -> mostrarExpedicionariosCima();   // ← NUEVO
                 case 0 -> salir = true;
                 default -> System.out.println("Opción no válida.");
             }
@@ -228,6 +230,28 @@ public class ExpedicionView {
             System.out.println("No existe una expedición con ese ID.");
         }
     }
+    // ============================================================
+    // 6. CIMA
+    // ============================================================
+
+    private void mostrarExpedicionariosCima() {
+        System.out.println("\n--- Expedicionarios que han coronado la cima ---");
+
+        List<Expedicionario> coronadores = expedicionService.getExpedicionesCima();
+
+        if (coronadores.isEmpty()) {
+            System.out.println("No hay registros de expedicionarios que hayan coronado.");
+            return;
+        }
+
+        coronadores.forEach(exp ->
+                System.out.println("- " + exp.getNombre() + " " + exp.getApellidos() +
+                        " | DNI: " + (exp.getDni() != null ? exp.getDni().getNum() : "N/A") +
+                        " | Tipo: " + exp.getTipoExpedicionario() +
+                        " | Experiencia: " + exp.getExperiencia())
+        );
+    }
+
 
     // ============================================================
     // SELECCIÓN DE ENTIDADES RELACIONADAS

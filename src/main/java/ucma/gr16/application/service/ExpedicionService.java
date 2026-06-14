@@ -3,6 +3,7 @@ package ucma.gr16.application.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import ucma.gr16.domain.model.Expedicion;
+import ucma.gr16.domain.model.Expedicionario;
 import ucma.gr16.domain.repository.ExpedicionRepository;
 
 import java.io.IOException;
@@ -68,5 +69,19 @@ public class ExpedicionService {
         } catch (IOException e) {
             throw new RuntimeException("Error guardando expediciones.json", e);
         }
+    }
+
+    public List<Expedicionario> getExpedicionesCima() {
+
+        List<Expedicionario> resultado = new ArrayList<>();
+
+        for (Expedicion expedicion : expediciones) {
+            List<Expedicionario> coronadores = expedicion.getExpedicionariosCima();
+            if (coronadores != null && !coronadores.isEmpty()) {
+                resultado.addAll(coronadores);
+            }
+        }
+
+        return resultado;
     }
 }
