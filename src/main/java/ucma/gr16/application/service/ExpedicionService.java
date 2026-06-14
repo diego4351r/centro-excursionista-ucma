@@ -84,4 +84,22 @@ public class ExpedicionService {
 
         return resultado;
     }
+    public List<Expedicionario> getExpedicionarios(String idExpedicion) {
+        return findById(idExpedicion)
+                .map(Expedicion::getExpedicionarios)
+                .orElse(List.of());
+    }
+
+    public List<Expedicionario> getExpedicionariosCimaById(String idExpedicion) {
+
+        Optional<Expedicion> expedicionOptional = findById(idExpedicion);
+
+        if (expedicionOptional.isEmpty()) {
+            return List.of();
+        }
+
+        Expedicion expedicion = expedicionOptional.get();
+
+        return expedicion.getExpedicionariosCima();
+    }
 }

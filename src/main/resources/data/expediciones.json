@@ -33,8 +33,64 @@
         "apellido2": "mendez",
         "experiencia": "INTERMEDIO",
         "federado": true
+      },
+      {
+        "tipoExpedicionario": "ALPINISTA",
+        "dni": { "num": "12345679B" },
+        "nombre": "Melquiades",
+        "apellido1": "el de paquita",
+        "apellido2": "mendez",
+        "experiencia": "INTERMEDIO",
+        "federado": true
       }
     ],
     "expedicionariosCima": ["12345678A", "12345679A"]
+  },
+  {
+    "idExpedicion": "EXP-002",
+    "montania": {
+      "nombre": "Aneto",
+      "altitud": 3404,
+      "descripcion": "La montaña más alta de los Pirineos."
+    },
+    "sanitarioResponsable": {
+      "tipoExpedicionario": "MEDICO",
+      "dni": { "num": "87654321B" },
+      "nombre": "pablo",
+      "apellido1": "Martínez",
+      "apellido2": "Santos",
+      "experiencia": "AVANZADO",
+      "colegiado": true
+    },
+    "expedicionarios": [
+      {
+        "tipoExpedicionario": "ALPINISTA",
+        "dni": { "num": "12345678P" },
+        "nombre": "adri",
+        "apellido1": "García",
+        "apellido2": "López",
+        "experiencia": "INTERMEDIO",
+        "federado": true
+      },
+      {
+        "tipoExpedicionario": "ALPINISTA",
+        "dni": { "num": "12345679F" },
+        "nombre": "diego",
+        "apellido1": "la del barrio",
+        "apellido2": "mendez",
+        "experiencia": "INTERMEDIO",
+        "federado": true
+      },
+      {
+        "tipoExpedicionario": "ALPINISTA",
+        "dni": { "num": "12345679C" },
+        "nombre": "Melquiades",
+        "apellido1": "el de paquita",
+        "apellido2": "mendez",
+        "experiencia": "INTERMEDIO",
+        "federado": true
+      }
+    ],
+    "expedicionariosCima": []
   }
 ]

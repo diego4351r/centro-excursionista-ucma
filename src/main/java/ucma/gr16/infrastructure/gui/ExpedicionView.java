@@ -48,7 +48,8 @@ public class ExpedicionView {
                 case 3 -> crearExpedicion();
                 case 4 -> actualizarExpedicion();
                 case 5 -> eliminarExpedicion();
-                case 6 -> mostrarExpedicionariosCima();   // ← NUEVO
+                case 6 -> mostrarExpedicionariosCima();
+                case 7 -> mostrarExpedicionarios();
                 case 0 -> salir = true;
                 default -> System.out.println("Opción no válida.");
             }
@@ -235,23 +236,30 @@ public class ExpedicionView {
     // ============================================================
 
     private void mostrarExpedicionariosCima() {
-        System.out.println("\n--- Expedicionarios que han coronado la cima ---");
+        String id = leerTexto("Introduce el ID de la expedición: ");
 
-        List<Expedicionario> coronadores = expedicionService.getExpedicionesCima();
+        List<Expedicionario> coronadores =
+                expedicionService.getExpedicionariosCimaById(id);
 
         if (coronadores.isEmpty()) {
-            System.out.println("No hay registros de expedicionarios que hayan coronado.");
+            System.out.println("No hay expedicionarios que hayan coronado en esta expedición.");
             return;
         }
 
+        System.out.println("\n--- Expedicionarios que han coronado ---");
         coronadores.forEach(exp ->
                 System.out.println("- " + exp.getNombre() + " " + exp.getApellidos() +
-                        " | DNI: " + (exp.getDni() != null ? exp.getDni().getNum() : "N/A") +
-                        " | Tipo: " + exp.getTipoExpedicionario() +
-                        " | Experiencia: " + exp.getExperiencia())
+                        " | DNI: " + exp.getDni().getNum())
         );
     }
 
+    // ============================================================
+    // 7. PARTICIPANTES
+    // ============================================================
+
+    private void mostrarExpedicionarios() {
+
+    }
 
     // ============================================================
     // SELECCIÓN DE ENTIDADES RELACIONADAS

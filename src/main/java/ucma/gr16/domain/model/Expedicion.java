@@ -34,4 +34,13 @@ public class Expedicion {
                 .toList();
     }
 
+    public List<Expedicionario> getExpedicionarios() {
+
+        if (expedicionarios == null || expedicionarios.isEmpty()) {
+            return List.of();
+        }
+
+        return expedicionarios;
+    }
+
 }
