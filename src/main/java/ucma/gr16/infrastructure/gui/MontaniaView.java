@@ -118,6 +118,7 @@ public class MontaniaView {
         }
 
         Montania existente = opt.get();
+        String nombreOriginal = existente.getNombre();   // ← guardamos el original
 
         System.out.println("Datos actuales:");
         System.out.println("Nombre: " + existente.getNombre());
@@ -138,7 +139,8 @@ public class MontaniaView {
         }
         if (!nuevaDescripcion.isBlank()) existente.setDescripcion(nuevaDescripcion);
 
-        service.update(existente);
+        // Usamos el nombre ORIGINAL para borrar y sustituir
+        service.update(nombreOriginal, existente);
 
         System.out.println("✔ Montaña actualizada correctamente.");
     }

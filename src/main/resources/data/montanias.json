@@ -3,11 +3,7 @@
   "altitud" : 3404,
   "descripcion" : "La montaña más alta de los Pirineos."
 }, {
-  "nombre" : "Monte Perdido",
-  "altitud" : 3355,
-  "descripcion" : "Tercera cima más alta de los Pirineos."
-}, {
   "nombre" : "Pirico",
-  "altitud" : 4000,
+  "altitud" : 5000,
   "descripcion" : "Es un monte de la región de Hoen"
 } ]

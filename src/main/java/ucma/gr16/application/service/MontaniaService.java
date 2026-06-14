@@ -40,12 +40,13 @@ public class MontaniaService {
         return nueva;
     }
 
-    public Montania update(Montania actualizada) {
-        delete(actualizada.getNombre());
+    public Montania update(String nombreOriginal, Montania actualizada) {
+        montanias.removeIf(m -> m.getNombre().equalsIgnoreCase(nombreOriginal));
         montanias.add(actualizada);
         guardarCambios();
         return actualizada;
     }
+
 
     public boolean delete(String nombre) {
         boolean removed = montanias.removeIf(m -> m.getNombre().equalsIgnoreCase(nombre));
